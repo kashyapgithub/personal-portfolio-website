@@ -3642,7 +3642,6 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 
 .chapter-quote {
   background: #edf2f8;
-  border-left: 3.5px solid #0284c7;
   border-radius: 4px 12px 12px 4px;
   padding: 14px 18px;
   margin-bottom: 22px;
