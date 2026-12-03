@@ -855,18 +855,26 @@
             { url: "https://b-singularity-website.vercel.app", label: "Designed the whole website" },
             { url: "https://bkashyap-portfolio.vercel.app", label: "Designed the whole website" }
           ];
-          links.forEach(function (l) {
-            var wrap = document.createElement("div");
-            wrap.className = "design-link-row";
-            var a = document.createElement("a");
-            a.href = l.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.className = "design-link";
-            a.innerHTML = '<span class="design-link-text">Click here for live demo</span><span class="design-link-url">' + l.url + '</span>';
-            wrap.appendChild(a);
-            narrativeEl.appendChild(wrap);
-          });
+          var linksContainer = document.getElementById("chapter-design-links");
+          if (linksContainer) {
+            linksContainer.innerHTML = "";
+            links.forEach(function (l) {
+              var wrap = document.createElement("div");
+              wrap.className = "design-link-row";
+              var mini = document.createElement("span");
+              mini.className = "design-link-tag";
+              mini.textContent = l.label;
+              var a = document.createElement("a");
+              a.href = l.url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.className = "design-link";
+              a.innerHTML = '<span class="design-link-text">Click here for live demo</span><span class="design-link-url">' + l.url + '</span>';
+              wrap.appendChild(mini);
+              wrap.appendChild(a);
+              linksContainer.appendChild(wrap);
+            });
+          }
         } else {
           data.narrative.forEach(function (para) {
             var p = document.createElement("p");

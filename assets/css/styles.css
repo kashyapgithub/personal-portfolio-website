@@ -3684,7 +3684,21 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 
 /* Design chapter: recent work links */
 .design-link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
+}
+
+.design-link-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284c7;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .design-link {
@@ -3699,6 +3713,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   text-decoration: none;
   color: inherit;
   transition: all 0.2s ease;
+  flex: 1;
 }
 
 .design-link-text {
