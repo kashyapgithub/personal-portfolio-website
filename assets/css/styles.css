@@ -3418,6 +3418,10 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   padding-bottom: 20px;
   margin-bottom: 24px;
   border-bottom: 1px solid rgba(166, 178, 195, 0.45);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #edf2f8;
 }
 
 .chapter-progress-pill {
