@@ -3959,8 +3959,10 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 }
 /* Spotlight half of the haze: only the missing amount (the base plus
    this equals the original pre-dimming strength), revealed through a
-   circle that follows the cursor. Same falloff as the canvas spotlight
-   -- solid out to half the radius, fading to nothing at the edge. */
+   circle that follows the cursor. The stops are the inverse of the
+   canvas smoothstep (main.js spotFade): the mask is fully open at the
+   centre and reaches zero with no slope left, so the haze blends into
+   the resting layer instead of ending on a visible ring. */
 [data-od-id="trust"]::after {
   content: "";
   position: absolute;
@@ -3971,8 +3973,34 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
     radial-gradient(60% 50% at 22% 34%, rgba(255, 90, 210, 0.05), transparent 60%),
     radial-gradient(55% 45% at 78% 30%, rgba(0, 220, 255, 0.045), transparent 60%),
     radial-gradient(65% 55% at 55% 74%, rgba(255, 170, 70, 0.045), transparent 65%);
-  -webkit-mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y), #000 0 50%, transparent 100%);
-  mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y), #000 0 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.9803) 8.333%,
+    rgba(0, 0, 0, 0.9259) 16.667%,
+    rgba(0, 0, 0, 0.8438) 25%,
+    rgba(0, 0, 0, 0.7407) 33.333%,
+    rgba(0, 0, 0, 0.6236) 41.667%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.3764) 58.333%,
+    rgba(0, 0, 0, 0.2593) 66.667%,
+    rgba(0, 0, 0, 0.1563) 75%,
+    rgba(0, 0, 0, 0.0741) 83.333%,
+    rgba(0, 0, 0, 0.0197) 91.667%,
+    rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.9803) 8.333%,
+    rgba(0, 0, 0, 0.9259) 16.667%,
+    rgba(0, 0, 0, 0.8438) 25%,
+    rgba(0, 0, 0, 0.7407) 33.333%,
+    rgba(0, 0, 0, 0.6236) 41.667%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.3764) 58.333%,
+    rgba(0, 0, 0, 0.2593) 66.667%,
+    rgba(0, 0, 0, 0.1563) 75%,
+    rgba(0, 0, 0, 0.0741) 83.333%,
+    rgba(0, 0, 0, 0.0197) 91.667%,
+    rgba(0, 0, 0, 0) 100%);
 }
 
 /* Interactive matrix particle grid behind the cards. The canvas is

@@ -2646,7 +2646,7 @@
     // the circle blooms open on hover and closes again on leave, and
     // the section's --spot-* CSS variables are kept in step so the
     // haze layer reveals through exactly the same circle.
-    var SPOT_R = 300;
+    var SPOT_R = 340;
     var spotX = -9999;
     var spotY = -9999;
     var circleR = 0;
@@ -2897,18 +2897,29 @@
       }
     }
 
+    // Smoothstep profile for the spotlight: zero slope at the centre
+    // and again at the outer edge, so the fade never starts on an inner
+    // ring and never finishes on an outer one -- it just settles into
+    // the resting level. The CSS haze mask uses the same curve.
+    function spotFade(t) {
+      return t * t * (3 - 2 * t);
+    }
+
+    var SPOT_STEPS = 12;
+
     // Carve `amount` of alpha out of everything drawn so far, keeping
-    // the spotlight circle intact: full strength inside half the
-    // radius, fading to `amount` at the edge, `amount` everywhere
-    // beyond it. destination-out scales alpha rather than painting
-    // over, so this reads as dimming against the section's black.
+    // the spotlight circle intact: full strength at the centre, easing
+    // out to `amount` at the edge, `amount` everywhere beyond it.
+    // destination-out scales alpha rather than painting over, so this
+    // reads as dimming against the section's black.
     function dimOutside(amount) {
       ctx.globalCompositeOperation = "destination-out";
       if (circleR > 0.5) {
         var g = ctx.createRadialGradient(spotX, spotY, 0, spotX, spotY, circleR);
-        g.addColorStop(0, "rgba(0, 0, 0, 0)");
-        g.addColorStop(0.5, "rgba(0, 0, 0, 0)");
-        g.addColorStop(1, "rgba(0, 0, 0, " + amount + ")");
+        for (var s = 0; s <= SPOT_STEPS; s++) {
+          var t = s / SPOT_STEPS;
+          g.addColorStop(t, "rgba(0, 0, 0, " + (amount * spotFade(t)).toFixed(4) + ")");
+        }
         ctx.fillStyle = g;
       } else {
         ctx.fillStyle = "rgba(0, 0, 0, " + amount + ")";
