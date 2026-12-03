@@ -3495,7 +3495,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 /* Chapter Body Grid */
 .chapter-body-grid {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
   gap: 36px;
   align-items: start;
 }
@@ -3797,14 +3797,6 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   .chapter-body-grid {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-  .chapter-artwork-col {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .chapter-art-card {
-    width: 230px;
   }
   .chapter-metrics-card,
   .chapter-tags-card {
