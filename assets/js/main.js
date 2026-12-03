@@ -856,20 +856,13 @@
             { url: "https://bkashyap-portfolio.vercel.app", label: "Designed the whole website" }
           ];
           links.forEach(function (l) {
-            var wrap = document.createElement("div");
-            wrap.className = "design-link-row";
-            var mini = document.createElement("span");
-            mini.className = "design-link-tag";
-            mini.textContent = l.label;
             var a = document.createElement("a");
             a.href = l.url;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.className = "design-link";
             a.textContent = l.url;
-            wrap.appendChild(mini);
-            wrap.appendChild(a);
-            narrativeEl.appendChild(wrap);
+            narrativeEl.appendChild(a);
           });
         } else {
           data.narrative.forEach(function (para) {
