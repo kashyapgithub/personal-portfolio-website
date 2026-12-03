@@ -3682,6 +3682,43 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   font-weight: bold;
 }
 
+/* Design chapter: recent work links */
+.design-link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #edf2f8;
+  border-radius: 10px;
+  border: 1px solid rgba(166, 178, 195, 0.3);
+}
+
+.design-link-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284c7;
+  white-space: nowrap;
+}
+
+.design-link {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  text-decoration: none;
+  flex: 1;
+  word-break: break-all;
+}
+
+.design-link:hover {
+  color: #0284c7;
+  text-decoration: underline;
+}
+
 .chapter-takeaways-box {
   background: #edf2f8;
   border-radius: 16px;

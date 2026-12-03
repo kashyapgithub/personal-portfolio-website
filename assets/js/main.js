@@ -377,28 +377,15 @@
       design: {
         id: "design",
         chapterNum: "02",
-        category: "VOLUME 02 · DESIGN PORTFOLIO",
+        category: "[most recent design work]",
         title: "Design Works",
-        tagline: "Product design, interface systems and the thinking behind them.",
+        tagline: "Recent design projects.",
         era: "2019 – 2026 · IMAGINE PLANET & PARTNERSHIPS",
-        quote: "“Design is not what you add at the end. It is the argument you make at the start.”",
-        metrics: [
-          { label: "Discipline", val: "Product · UI/UX" },
-          { label: "Systems", val: "Design Systems" },
-          { label: "Focus", val: "Fintech · Commerce" },
-          { label: "Approach", val: "Research → Ship" }
-        ],
-        tags: ["Product Design", "UI/UX", "Design Systems", "User Research", "Prototyping", "Fintech", "Commerce"],
-        narrative: [
-          "Design practice sits where product thinking meets interface craft. I work end to end — framing the problem with research, sketching the system, and carrying it through to a shipped, measurable interface.",
-          "The work below spans consumer fintech, quick commerce, and long-running product studios. Across all of it the method is consistent: understand the real constraint, design the system rather than the screen, and treat visual polish as a consequence of clarity rather than a substitute for it."
-        ],
-        highlights: [
-          "Life Matrix for CRED — a behavioural UX concept taken to top leadership review.",
-          "Candle Signals for FYERS — a campaign concept built around trading psychology.",
-          "Imagine Planet — a product studio shipping fintech and consumer interfaces.",
-          "Partner Safety UX for Zomato & Blinkit — a teardown of logistics-side safety experience."
-        ]
+        quote: "",
+        metrics: [],
+        tags: [],
+        narrative: [],
+        highlights: []
       },
       development: {
         id: "development",
@@ -862,11 +849,35 @@
       // Narrative paragraphs
       if (narrativeEl) {
         narrativeEl.innerHTML = "";
-        data.narrative.forEach(function (para) {
-          var p = document.createElement("p");
-          p.textContent = para;
-          narrativeEl.appendChild(p);
-        });
+        if (key === "design") {
+          // Design chapter: show two recent design work links
+          var links = [
+            { url: "https://b-singularity.vercel.app", label: "Designed the whole website" },
+            { url: "https://bkashyap-portfolio.vercel.app", label: "Designed the whole website" }
+          ];
+          links.forEach(function (l) {
+            var wrap = document.createElement("div");
+            wrap.className = "design-link-row";
+            var mini = document.createElement("span");
+            mini.className = "design-link-tag";
+            mini.textContent = l.label;
+            var a = document.createElement("a");
+            a.href = l.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "design-link";
+            a.textContent = l.url;
+            wrap.appendChild(mini);
+            wrap.appendChild(a);
+            narrativeEl.appendChild(wrap);
+          });
+        } else {
+          data.narrative.forEach(function (para) {
+            var p = document.createElement("p");
+            p.textContent = para;
+            narrativeEl.appendChild(p);
+          });
+        }
       }
 
       // Highlights / Takeaways
