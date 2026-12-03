@@ -3683,24 +3683,48 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 }
 
 /* Design chapter: recent work links */
+.design-link-row {
+  margin-bottom: 12px;
+}
+
 .design-link {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0f172a;
-  text-decoration: none;
-  padding: 8px 14px;
-  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 14px 16px;
   background: #edf2f8;
   border-radius: 10px;
   border: 1px solid rgba(166, 178, 195, 0.3);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.design-link-text {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284c7;
+}
+
+.design-link-url {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #64748b;
   word-break: break-all;
 }
 
 .design-link:hover {
-  color: #0284c7;
-  text-decoration: underline;
+  background: #e2e8f0;
+  border-color: rgba(2, 132, 199, 0.4);
+  transform: translateY(-1px);
+}
+
+.design-link:hover .design-link-text {
+  color: #0369a1;
 }
 
 .chapter-takeaways-box {
