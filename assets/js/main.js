@@ -2640,12 +2640,32 @@
     var visible = true;
     var pointer = { x: -9999, y: -9999, active: false };
 
-    // Nebula brightness level: 1 is the original full-strength
-    // background, NEBULA_DIM is the resting state. Hovering the
-    // section eases it back to full; leaving eases it back down.
-    var NEBULA_DIM = 0.55;
-    var nebulaLevel = NEBULA_DIM;
-    var nebulaTarget = NEBULA_DIM;
+    // Circular spotlight: the radius of the area around the cursor
+    // that shows the pre-dimming background. Everything outside the
+    // circle stays at the resting (dimmed) level. The radius eases so
+    // the circle blooms open on hover and closes again on leave, and
+    // the section's --spot-* CSS variables are kept in step so the
+    // haze layer reveals through exactly the same circle.
+    var SPOT_R = 300;
+    var spotX = -9999;
+    var spotY = -9999;
+    var circleR = 0;
+    var circleRTarget = 0;
+    // Last values pushed to the CSS variables, so an idle canvas does
+    // not restyle the section on every frame.
+    var lastSpotX = null;
+    var lastSpotY = null;
+    var lastSpotR = null;
+
+    // Erase amounts for the two dimming passes (see dimOutside).
+    // The canvas used to be faded with a single CSS opacity, which
+    // cannot distinguish gas from stars. Splitting it into two passes
+    // reproduces that resting balance exactly: gas ends up at
+    // 0.55 x 0.7045 and everything else at 0.7045 of full strength,
+    // and with the canvas at 0.88 that lands on 0.341 / 0.62 -- the
+    // same as opacity 0.62 with the old level-0.55 gas.
+    var GAS_ERASE = 0.45;
+    var REST_ERASE = 0.2955;
 
     var TAU = Math.PI * 2;
     var LINK_DIST = 115;
@@ -2877,7 +2897,37 @@
       }
     }
 
+    // Carve `amount` of alpha out of everything drawn so far, keeping
+    // the spotlight circle intact: full strength inside half the
+    // radius, fading to `amount` at the edge, `amount` everywhere
+    // beyond it. destination-out scales alpha rather than painting
+    // over, so this reads as dimming against the section's black.
+    function dimOutside(amount) {
+      ctx.globalCompositeOperation = "destination-out";
+      if (circleR > 0.5) {
+        var g = ctx.createRadialGradient(spotX, spotY, 0, spotX, spotY, circleR);
+        g.addColorStop(0, "rgba(0, 0, 0, 0)");
+        g.addColorStop(0.5, "rgba(0, 0, 0, 0)");
+        g.addColorStop(1, "rgba(0, 0, 0, " + amount + ")");
+        ctx.fillStyle = g;
+      } else {
+        ctx.fillStyle = "rgba(0, 0, 0, " + amount + ")";
+      }
+      ctx.fillRect(0, 0, canvasW, canvasH);
+      ctx.globalCompositeOperation = "lighter";
+    }
+
     function draw() {
+      // Keep the CSS haze spotlight in step with the canvas one.
+      if (lastSpotX !== spotX || lastSpotY !== spotY || lastSpotR !== circleR) {
+        lastSpotX = spotX;
+        lastSpotY = spotY;
+        lastSpotR = circleR;
+        section.style.setProperty("--spot-x", spotX.toFixed(1) + "px");
+        section.style.setProperty("--spot-y", spotY.toFixed(1) + "px");
+        section.style.setProperty("--spot-r", circleR.toFixed(1) + "px");
+      }
+
       ctx.clearRect(0, 0, canvasW, canvasH);
       var i, j, a, b, dx, dy, d2, dist, alpha, f, heatMax;
 
@@ -2895,13 +2945,13 @@
           var cr0 = cl.fr * Math.max(canvasW, canvasH);
           cloudCx.push(cx0); cloudCy.push(cy0); cloudCr.push(cr0);
           var breathe = 1 + 0.15 * Math.sin(flow * 0.6 + cl.phase * 2);
-          ctx.globalAlpha = cl.alpha * breathe * nebulaLevel;
+          ctx.globalAlpha = cl.alpha * breathe;
           ctx.drawImage(glowSprites[cl.ci], cx0 - cr0, cy0 - cr0, cr0 * 2, cr0 * 2);
           // Offset wisp: smaller, slightly different colour phase.
           var wr = cr0 * 0.55;
           var wx = cx0 + Math.cos(cl.phase + 1.7) * cr0 * 0.45;
           var wy = cy0 + Math.sin(cl.phase + 1.7) * cr0 * 0.45;
-          ctx.globalAlpha = cl.alpha * breathe * 0.6 * nebulaLevel;
+          ctx.globalAlpha = cl.alpha * breathe * 0.6;
           ctx.drawImage(glowSprites[cl.ci], wx - wr, wy - wr, wr * 2, wr * 2);
         }
         ctx.globalAlpha = 1;
@@ -2911,10 +2961,14 @@
           var gp = gasPuffs[i];
           var gx = cloudCx[gp.k] + gp.ox * cloudCr[gp.k] + Math.sin(flow * gp.pulse + gp.phase) * 4;
           var gy = cloudCy[gp.k] + gp.oy * cloudCr[gp.k] + Math.cos(flow * gp.pulse * 0.8 + gp.phase) * 4;
-          ctx.globalAlpha = gp.alpha * (0.8 + 0.3 * Math.sin(flow * gp.pulse * 2 + gp.phase)) * nebulaLevel;
+          ctx.globalAlpha = gp.alpha * (0.8 + 0.3 * Math.sin(flow * gp.pulse * 2 + gp.phase));
           ctx.drawImage(glowSprites[gp.ci], gx - gp.r, gy - gp.r, gp.r * 2, gp.r * 2);
         }
         ctx.globalAlpha = 1;
+
+        // Hold the gas back outside the spotlight before the stars
+        // and threads are drawn, so the spotlight lights gas first.
+        dimOutside(GAS_ERASE);
       }
 
       // Fine dust motes: depth/parallax twinkles between gas and stars.
@@ -3050,6 +3104,11 @@
         ctx.fill();
       }
 
+      // Resting dim, applied last so it scales the gas down a second
+      // time: gas 0.55 x 0.7045, stars and threads 0.7045 of full,
+      // which is the balance the old single CSS fade produced.
+      dimOutside(REST_ERASE);
+
       ctx.globalCompositeOperation = "source-over";
     }
 
@@ -3059,11 +3118,10 @@
       var active = pointer.active;
       flow += 0.005;
 
-      // Ease the nebula brightness toward its hover target so the
-      // background blooms up on hover and settles back on leave.
-      // 0.08/frame lands at ~0.6s, matching the CSS opacity fade.
-      nebulaLevel += (nebulaTarget - nebulaLevel) * 0.08;
-      if (Math.abs(nebulaTarget - nebulaLevel) < 0.001) nebulaLevel = nebulaTarget;
+      // Bloom the spotlight circle open on hover, close it on leave.
+      // 0.12/frame reaches full radius in ~0.25s at 60fps.
+      circleR += (circleRTarget - circleR) * 0.12;
+      if (Math.abs(circleRTarget - circleR) < 0.5) circleR = circleRTarget;
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
@@ -3252,17 +3310,21 @@
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.active = true;
-      // Hovering restores the full-strength nebula background.
-      nebulaTarget = 1;
-      if (reduceMotion) { nebulaLevel = nebulaTarget; draw(); }
+      // The spotlight follows the cursor and opens to full radius.
+      spotX = pointer.x;
+      spotY = pointer.y;
+      circleRTarget = SPOT_R;
+      if (reduceMotion) { circleR = circleRTarget; draw(); }
     }, { passive: true });
 
     section.addEventListener("pointerleave", function () {
       pointer.active = false;
       pointer.x = -9999;
       pointer.y = -9999;
-      nebulaTarget = NEBULA_DIM;
-      if (reduceMotion) { nebulaLevel = nebulaTarget; draw(); }
+      // Close the circle where it stands; canvas and haze fade back
+      // to the resting level together.
+      circleRTarget = 0;
+      if (reduceMotion) { circleR = circleRTarget; draw(); }
     });
 
     if ("ResizeObserver" in window) {

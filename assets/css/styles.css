@@ -3937,11 +3937,15 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   overflow: hidden;
   background: #000;
   padding: 96px 0;
+  /* Spotlight geometry, written by main.js: the circular area around
+     the cursor where the pre-dimming background shows through.
+     --spot-r is 0 at rest, so the highlight layer stays closed. */
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-r: 0px;
 }
-/* Faint static nebula haze under the canvas so the gaps between cards
-   keep a hint of gas even where the canvas mask fades. It lives on its
-   own layer so hovering the section can fade it back up to the
-   pre-dimming strength without touching the section's base colour. */
+/* Resting nebula haze: the dimmed alphas, always on, so the gaps
+   between cards keep a hint of gas even where the canvas mask fades. */
 [data-od-id="trust"]::before {
   content: "";
   position: absolute;
@@ -3949,15 +3953,26 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 50% at 22% 34%, rgba(255, 90, 210, 0.10), transparent 60%),
-    radial-gradient(55% 45% at 78% 30%, rgba(0, 220, 255, 0.09), transparent 60%),
-    radial-gradient(65% 55% at 55% 74%, rgba(255, 170, 70, 0.09), transparent 65%);
-  opacity: 0.5;
-  transition: opacity 0.5s ease;
+    radial-gradient(60% 50% at 22% 34%, rgba(255, 90, 210, 0.05), transparent 60%),
+    radial-gradient(55% 45% at 78% 30%, rgba(0, 220, 255, 0.045), transparent 60%),
+    radial-gradient(65% 55% at 55% 74%, rgba(255, 170, 70, 0.045), transparent 65%);
 }
-/* Hovering the section restores the full-strength background. */
-[data-od-id="trust"]:hover::before {
-  opacity: 1;
+/* Spotlight half of the haze: only the missing amount (the base plus
+   this equals the original pre-dimming strength), revealed through a
+   circle that follows the cursor. Same falloff as the canvas spotlight
+   -- solid out to half the radius, fading to nothing at the edge. */
+[data-od-id="trust"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 22% 34%, rgba(255, 90, 210, 0.05), transparent 60%),
+    radial-gradient(55% 45% at 78% 30%, rgba(0, 220, 255, 0.045), transparent 60%),
+    radial-gradient(65% 55% at 55% 74%, rgba(255, 170, 70, 0.045), transparent 65%);
+  -webkit-mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y), #000 0 50%, transparent 100%);
+  mask-image: radial-gradient(circle var(--spot-r) at var(--spot-x) var(--spot-y), #000 0 50%, transparent 100%);
 }
 
 /* Interactive matrix particle grid behind the cards. The canvas is
@@ -3976,25 +3991,12 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  /* Nebula sits present but still a layer behind the cards. Kept
-     deliberately dim so the section background never competes with
-     the cards themselves -- hovering the section lifts it back to
-     the original full-strength glow. */
-  opacity: 0.62;
-  transition: opacity 0.5s ease;
+  /* Full-strength canvas. The resting dim and the spotlight circle
+     are carved out of the bitmap itself in main.js (dimOutside), so
+     this opacity never changes. */
+  opacity: 0.88;
   -webkit-mask-image: radial-gradient(135% 115% at 50% 45%, #000 50%, transparent 100%);
   mask-image: radial-gradient(135% 115% at 50% 45%, #000 50%, transparent 100%);
-}
-[data-od-id="trust"]:hover .trust-net {
-  opacity: 0.88;
-}
-@media (prefers-reduced-motion: reduce) {
-  .trust-net {
-    opacity: 0.4;
-  }
-  [data-od-id="trust"]:hover .trust-net {
-    opacity: 0.55;
-  }
 }
 [data-od-id="trust"] .section-head {
   max-width: 760px;
