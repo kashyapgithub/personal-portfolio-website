@@ -404,7 +404,7 @@
         id: "development",
         chapterNum: "03",
         category: "VOLUME 03 · ENGINEERING",
-        title: "My Development Works",
+        title: "My Agentic AI Powered Software Development Work",
         tagline: "Low-latency engines, realtime infrastructure and tooling built to hold up under load.",
         era: "2021 – 2026 · SYSTEMS & PLATFORM",
         quote: "“Correctness is table stakes. The difference is what the system does when everything is on fire.”",
