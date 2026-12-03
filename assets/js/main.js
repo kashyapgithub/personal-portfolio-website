@@ -2640,6 +2640,13 @@
     var visible = true;
     var pointer = { x: -9999, y: -9999, active: false };
 
+    // Nebula brightness level: 1 is the original full-strength
+    // background, NEBULA_DIM is the resting state. Hovering the
+    // section eases it back to full; leaving eases it back down.
+    var NEBULA_DIM = 0.55;
+    var nebulaLevel = NEBULA_DIM;
+    var nebulaTarget = NEBULA_DIM;
+
     var TAU = Math.PI * 2;
     var LINK_DIST = 115;
     var LINK_DIST2 = LINK_DIST * LINK_DIST;
@@ -2796,12 +2803,12 @@
       // not a single blob. Each cloud draws a main wash plus a smaller
       // offset wisp; alpha is per-cloud so layers vary in strength.
       nebulaClouds = [
-        { fx: 0.22, fy: 0.34, fr: 0.36, ci: 0, phase: 0, speed: 0.5, alpha: 0.13 },
-        { fx: 0.30, fy: 0.42, fr: 0.24, ci: 1, phase: 1.1, speed: 0.58, alpha: 0.09 },
-        { fx: 0.78, fy: 0.30, fr: 0.34, ci: 2, phase: 2.1, speed: 0.42, alpha: 0.12 },
-        { fx: 0.70, fy: 0.26, fr: 0.22, ci: 3, phase: 3.0, speed: 0.50, alpha: 0.08 },
-        { fx: 0.55, fy: 0.74, fr: 0.42, ci: 4, phase: 4.2, speed: 0.36, alpha: 0.11 },
-        { fx: 0.45, fy: 0.62, fr: 0.26, ci: 5, phase: 5.3, speed: 0.44, alpha: 0.08 }
+        { fx: 0.22, fy: 0.34, fr: 0.36, ci: 0, phase: 0, speed: 0.5, alpha: 0.24 },
+        { fx: 0.30, fy: 0.42, fr: 0.24, ci: 1, phase: 1.1, speed: 0.58, alpha: 0.16 },
+        { fx: 0.78, fy: 0.30, fr: 0.34, ci: 2, phase: 2.1, speed: 0.42, alpha: 0.22 },
+        { fx: 0.70, fy: 0.26, fr: 0.22, ci: 3, phase: 3.0, speed: 0.50, alpha: 0.14 },
+        { fx: 0.55, fy: 0.74, fr: 0.42, ci: 4, phase: 4.2, speed: 0.36, alpha: 0.20 },
+        { fx: 0.45, fy: 0.62, fr: 0.26, ci: 5, phase: 5.3, speed: 0.44, alpha: 0.15 }
       ];
 
       // Fine dust: layered depth tiers (far/mid/near) so the grit
@@ -2863,7 +2870,7 @@
           oy: rand(-1, 1),
           r: rand(8, 22),
           ci: owner.ci,
-          alpha: rand(0.03, 0.065),
+          alpha: rand(0.05, 0.11),
           phase: Math.random() * TAU,
           pulse: rand(0.01, 0.03)
         });
@@ -2888,13 +2895,13 @@
           var cr0 = cl.fr * Math.max(canvasW, canvasH);
           cloudCx.push(cx0); cloudCy.push(cy0); cloudCr.push(cr0);
           var breathe = 1 + 0.15 * Math.sin(flow * 0.6 + cl.phase * 2);
-          ctx.globalAlpha = cl.alpha * breathe;
+          ctx.globalAlpha = cl.alpha * breathe * nebulaLevel;
           ctx.drawImage(glowSprites[cl.ci], cx0 - cr0, cy0 - cr0, cr0 * 2, cr0 * 2);
           // Offset wisp: smaller, slightly different colour phase.
           var wr = cr0 * 0.55;
           var wx = cx0 + Math.cos(cl.phase + 1.7) * cr0 * 0.45;
           var wy = cy0 + Math.sin(cl.phase + 1.7) * cr0 * 0.45;
-          ctx.globalAlpha = cl.alpha * breathe * 0.6;
+          ctx.globalAlpha = cl.alpha * breathe * 0.6 * nebulaLevel;
           ctx.drawImage(glowSprites[cl.ci], wx - wr, wy - wr, wr * 2, wr * 2);
         }
         ctx.globalAlpha = 1;
@@ -2904,7 +2911,7 @@
           var gp = gasPuffs[i];
           var gx = cloudCx[gp.k] + gp.ox * cloudCr[gp.k] + Math.sin(flow * gp.pulse + gp.phase) * 4;
           var gy = cloudCy[gp.k] + gp.oy * cloudCr[gp.k] + Math.cos(flow * gp.pulse * 0.8 + gp.phase) * 4;
-          ctx.globalAlpha = gp.alpha * (0.8 + 0.3 * Math.sin(flow * gp.pulse * 2 + gp.phase));
+          ctx.globalAlpha = gp.alpha * (0.8 + 0.3 * Math.sin(flow * gp.pulse * 2 + gp.phase)) * nebulaLevel;
           ctx.drawImage(glowSprites[gp.ci], gx - gp.r, gy - gp.r, gp.r * 2, gp.r * 2);
         }
         ctx.globalAlpha = 1;
@@ -3051,6 +3058,12 @@
       var py = pointer.y;
       var active = pointer.active;
       flow += 0.005;
+
+      // Ease the nebula brightness toward its hover target so the
+      // background blooms up on hover and settles back on leave.
+      // 0.08/frame lands at ~0.6s, matching the CSS opacity fade.
+      nebulaLevel += (nebulaTarget - nebulaLevel) * 0.08;
+      if (Math.abs(nebulaTarget - nebulaLevel) < 0.001) nebulaLevel = nebulaTarget;
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
@@ -3239,12 +3252,17 @@
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
       pointer.active = true;
+      // Hovering restores the full-strength nebula background.
+      nebulaTarget = 1;
+      if (reduceMotion) { nebulaLevel = nebulaTarget; draw(); }
     }, { passive: true });
 
     section.addEventListener("pointerleave", function () {
       pointer.active = false;
       pointer.x = -9999;
       pointer.y = -9999;
+      nebulaTarget = NEBULA_DIM;
+      if (reduceMotion) { nebulaLevel = nebulaTarget; draw(); }
     });
 
     if ("ResizeObserver" in window) {
