@@ -2796,12 +2796,12 @@
       // not a single blob. Each cloud draws a main wash plus a smaller
       // offset wisp; alpha is per-cloud so layers vary in strength.
       nebulaClouds = [
-        { fx: 0.22, fy: 0.34, fr: 0.36, ci: 0, phase: 0, speed: 0.5, alpha: 0.24 },
-        { fx: 0.30, fy: 0.42, fr: 0.24, ci: 1, phase: 1.1, speed: 0.58, alpha: 0.16 },
-        { fx: 0.78, fy: 0.30, fr: 0.34, ci: 2, phase: 2.1, speed: 0.42, alpha: 0.22 },
-        { fx: 0.70, fy: 0.26, fr: 0.22, ci: 3, phase: 3.0, speed: 0.50, alpha: 0.14 },
-        { fx: 0.55, fy: 0.74, fr: 0.42, ci: 4, phase: 4.2, speed: 0.36, alpha: 0.20 },
-        { fx: 0.45, fy: 0.62, fr: 0.26, ci: 5, phase: 5.3, speed: 0.44, alpha: 0.15 }
+        { fx: 0.22, fy: 0.34, fr: 0.36, ci: 0, phase: 0, speed: 0.5, alpha: 0.13 },
+        { fx: 0.30, fy: 0.42, fr: 0.24, ci: 1, phase: 1.1, speed: 0.58, alpha: 0.09 },
+        { fx: 0.78, fy: 0.30, fr: 0.34, ci: 2, phase: 2.1, speed: 0.42, alpha: 0.12 },
+        { fx: 0.70, fy: 0.26, fr: 0.22, ci: 3, phase: 3.0, speed: 0.50, alpha: 0.08 },
+        { fx: 0.55, fy: 0.74, fr: 0.42, ci: 4, phase: 4.2, speed: 0.36, alpha: 0.11 },
+        { fx: 0.45, fy: 0.62, fr: 0.26, ci: 5, phase: 5.3, speed: 0.44, alpha: 0.08 }
       ];
 
       // Fine dust: layered depth tiers (far/mid/near) so the grit
@@ -2863,7 +2863,7 @@
           oy: rand(-1, 1),
           r: rand(8, 22),
           ci: owner.ci,
-          alpha: rand(0.05, 0.11),
+          alpha: rand(0.03, 0.065),
           phase: Math.random() * TAU,
           pulse: rand(0.01, 0.03)
         });
