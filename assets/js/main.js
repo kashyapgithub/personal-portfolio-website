@@ -852,7 +852,7 @@
         if (key === "design") {
           // Design chapter: show two recent design work links
           var links = [
-            { url: "https://b-singularity.vercel.app", label: "Designed the whole website" },
+            { url: "https://b-singularity-website.vercel.app", label: "Designed the whole website" },
             { url: "https://bkashyap-portfolio.vercel.app", label: "Designed the whole website" }
           ];
           links.forEach(function (l) {
