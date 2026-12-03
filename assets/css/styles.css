@@ -2980,7 +2980,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
 
 /* ===== LEVEL 01 · Category volumes ===== */
 
-/* V1. My Product Development Works — indigo/blue, the lead volume */
+/* V1. Product Development Works — indigo/blue, the lead volume */
 .book-card--product {
   --book-bg: linear-gradient(145deg, #10193a 0%, #1e2f66 50%, #0a0f24 100%);
   --book-border: rgba(129, 161, 255, 0.28);
@@ -2989,7 +2989,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   --book-glow: rgba(129, 161, 255, 0.34);
 }
 
-/* V2. My Design Works — violet, reads as the creative volume */
+/* V2. Design Works — violet, reads as the creative volume */
 .book-card--design {
   --book-bg: linear-gradient(145deg, #2a0f3d 0%, #43206b 50%, #1a0a26 100%);
   --book-border: rgba(192, 132, 252, 0.28);
@@ -2998,7 +2998,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   --book-glow: rgba(192, 132, 252, 0.34);
 }
 
-/* My Agentic AI Powered Software Development Work — emerald, the "systems/code" volume */
+/* Agentic AI Powered Software Development Work — emerald, the "systems/code" volume */
 .book-card--development {
   --book-bg: linear-gradient(145deg, #04231d 0%, #0b4437 50%, #031713 100%);
   --book-border: rgba(52, 211, 153, 0.28);
@@ -3007,7 +3007,7 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   --book-glow: rgba(52, 211, 153, 0.34);
 }
 
-/* V3. My Open Source Works — GitHub neutral. The Octocat glyph is a SOLID
+/* V3. Open Source Works — GitHub neutral. The Octocat glyph is a SOLID
    fill, not a stroke like the others, so the accent has to be light enough
    to read against the near-black plate. */
 .book-card--opensource {

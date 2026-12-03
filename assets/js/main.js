@@ -352,7 +352,7 @@
         id: "product",
         chapterNum: "01",
         category: "VOLUME 01 · PRODUCT DEVELOPMENT",
-        title: "My Product Development Works",
+        title: "Product Development Works",
         tagline: "Taking things from an idea to something people actually use.",
         era: "2021 – 2026 · ZERO TO ONE",
         quote: "“A product is not what you planned. It is what survived contact with people.”",
@@ -378,7 +378,7 @@
         id: "design",
         chapterNum: "02",
         category: "VOLUME 02 · DESIGN PORTFOLIO",
-        title: "My Design Works",
+        title: "Design Works",
         tagline: "Product design, interface systems and the thinking behind them.",
         era: "2019 – 2026 · IMAGINE PLANET & PARTNERSHIPS",
         quote: "“Design is not what you add at the end. It is the argument you make at the start.”",
@@ -390,7 +390,7 @@
         ],
         tags: ["Product Design", "UI/UX", "Design Systems", "User Research", "Prototyping", "Fintech", "Commerce"],
         narrative: [
-          "My design practice sits where product thinking meets interface craft. I work end to end — framing the problem with research, sketching the system, and carrying it through to a shipped, measurable interface.",
+          "Design practice sits where product thinking meets interface craft. I work end to end — framing the problem with research, sketching the system, and carrying it through to a shipped, measurable interface.",
           "The work below spans consumer fintech, quick commerce, and long-running product studios. Across all of it the method is consistent: understand the real constraint, design the system rather than the screen, and treat visual polish as a consequence of clarity rather than a substitute for it."
         ],
         highlights: [
@@ -404,7 +404,7 @@
         id: "development",
         chapterNum: "03",
         category: "VOLUME 03 · ENGINEERING",
-        title: "My Agentic AI Powered Software Development Work",
+        title: "Agentic AI Powered Software Development Work",
         tagline: "Low-latency engines, realtime infrastructure and tooling built to hold up under load.",
         era: "2021 – 2026 · SYSTEMS & PLATFORM",
         quote: "“Correctness is table stakes. The difference is what the system does when everything is on fire.”",
@@ -430,7 +430,7 @@
         id: "opensource",
         chapterNum: "04",
         category: "VOLUME 04 · PUBLIC REPOSITORIES",
-        title: "My Open Source Works",
+        title: "Open Source Works",
         tagline: "Public repositories and shared tooling — in preparation.",
         era: "IN PREPARATION · GITHUB",
         quote: "“Software you publish is software you have to maintain in public. That is the point.”",
@@ -466,7 +466,7 @@
         ],
         tags: ["Credentials", "Continuous Learning", "Fintech", "Leadership Review", "Applied Research"],
         narrative: [
-          "My academic record sits underneath everything in the previous volumes: the systems thinking behind the engines, and the design reasoning behind the interfaces. Study has not stopped at the credential — the most useful part of it has been applied work under review.",
+          "Academic record sits underneath everything in the previous volumes: the systems thinking behind the engines, and the design reasoning behind the interfaces. Study has not stopped at the credential — the most useful part of it has been applied work under review.",
           "The clearest example is the CRED Life Matrix concept, which reached top leadership review. That was not a classroom exercise: it was a design and behavioural problem put in front of people who decide what ships at scale, and it changed how I think about presenting an idea to a room that can say no."
         ],
         highlights: [
@@ -786,7 +786,7 @@
         narrative: [
           "When we tap a button on our phones and groceries arrive at our doorstep in ten minutes, few people appreciate the immense product engineering and human empathy required behind the scenes. Having studied consumer tech and field operations, I conducted an in-depth product analysis of the delivery partner apps built by Zomato and Blinkit.",
           "What I discovered was extraordinary: Zomato and Blinkit care about delivery partner safety, health, and financial well-being to a degree that someone without access to the internal partner apps would hardly believe. From emergency panic triggers and rain-shelter routing to micro-insurance access and clear earnings transparency, these apps represent some of the finest in-house product design in India.",
-          "My teardown drew thousands of impressions from product managers and engineers across the tech ecosystem, sparking meaningful conversations on how technology platforms can protect and empower frontline workers."
+          "Teardown drew thousands of impressions from product managers and engineers across the tech ecosystem, sparking meaningful conversations on how technology platforms can protect and empower frontline workers."
         ],
         highlights: [
           "Authored an acclaimed product teardown of Zomato and Blinkit delivery partner apps with over 3,800 impressions.",
