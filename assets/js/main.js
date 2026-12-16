@@ -366,7 +366,11 @@
         narrative: [
           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Sed aliquam, nisi a tincidunt tincidunt, tortor felis tristique urna, eget viverra lorem justo at sapien. Integer sit amet mauris a lacus fermentum consequat sed a lectus.",
           "Praesent feugiat, mauris at dictum feugiat, dolor nunc cursus lorem, id blandit lectus tellus vitae enim. Curabitur varius convallis nisl, nec tincidunt ligula scelerisque eget. Donec ac tempor orci, vel hendrerit nibh. Fusce vehicula, urna nec vestibulum vulputate, libero tortor tincidunt justo, sed dictum magna sem non erat.",
-          "Suspendisse potenti. Nulla facilisi. Cras venenatis euismod pellentesque. Nam tincidunt lacus eget magna pretium, in convallis dolor sollicitudin. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum."
+          "Suspendisse potenti. Nulla facilisi. Cras venenatis euismod pellentesque. Nam tincidunt lacus eget magna pretium, in convallis dolor sollicitudin. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum.",
+          "Paragraph four — placeholder text for scroll and rhythm testing. Aenean vitae orci nec arcu viverra placerat vitae ac ligula. Morbi euismod, urna eu tincidunt consectetur, nisi nisl aliquam nisi, eget sagittis quam eros vitae justo. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+          "Paragraph five — this one is intentionally longer so you can see how the body copy behaves when a block runs well past the usual two or three sentence shape: aliquam vestibulum sem, sed lacinia nibh tempor quis. Proin condimentum, diam vel suscipit commodo, orci odio feugiat nulla, sed dictum nisl nibh vitae est. Maecenas in mi eget mauris pharetra suscipit.",
+          "Paragraph six — short one, to break up the rhythm again.",
+          "Paragraph seven — final dummy paragraph. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
         ],
         highlights: [
           "Placeholder highlight one — a very long line of dummy text used to check how the list wraps when the content runs past the expected width of the popup body.",
