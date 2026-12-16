@@ -353,25 +353,28 @@
         chapterNum: "01",
         category: "VOLUME 01 · PRODUCT DEVELOPMENT",
         title: "Product Development Works",
-        tagline: "Taking things from an idea to something people actually use.",
-        era: "2021 – 2026 · ZERO TO ONE",
-        quote: "“A product is not what you planned. It is what survived contact with people.”",
+        tagline: "PLACEHOLDER — lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        era: "20XX – 20YY · SAMPLE ERA TEXT FOR LAYOUT TESTING",
+        quote: "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.”",
         metrics: [
-          { label: "Stage", val: "Idea → Ship" },
-          { label: "Domains", val: "Fintech · Commerce" },
-          { label: "Approach", val: "Build & Measure" },
-          { label: "Ownership", val: "End to End" }
+          { label: "Metric One", val: "Placeholder 123" },
+          { label: "Metric Two", val: "Testing ABC" },
+          { label: "Metric Three", val: "99.99% Fake" },
+          { label: "Metric Four", val: "Lorem Ipsum" }
         ],
-        tags: ["Product Development", "Zero to One", "MVP", "Fintech", "Commerce", "Rapid Prototyping", "Product Strategy"],
+        tags: ["Placeholder", "Lorem Ipsum", "Dolor Sit", "Testing", "Layout Check", "Random Tag Six", "Random Tag Seven", "Random Tag Eight"],
         narrative: [
-          "This is the work where I owned the whole arc rather than one slice of it — deciding what to build, building it, and staying with it long enough to see what the numbers said afterwards.",
-          "Most of it started as a problem someone was willing to bet on: a trading engine that had to be right in microseconds, a safety problem in quick-commerce logistics, a campaign idea that had to survive being read by actual traders. The through-line is building the real thing, not a presentation of the idea, and letting real usage correct the plan."
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Sed aliquam, nisi a tincidunt tincidunt, tortor felis tristique urna, eget viverra lorem justo at sapien. Integer sit amet mauris a lacus fermentum consequat sed a lectus.",
+          "Praesent feugiat, mauris at dictum feugiat, dolor nunc cursus lorem, id blandit lectus tellus vitae enim. Curabitur varius convallis nisl, nec tincidunt ligula scelerisque eget. Donec ac tempor orci, vel hendrerit nibh. Fusce vehicula, urna nec vestibulum vulputate, libero tortor tincidunt justo, sed dictum magna sem non erat.",
+          "Suspendisse potenti. Nulla facilisi. Cras venenatis euismod pellentesque. Nam tincidunt lacus eget magna pretium, in convallis dolor sollicitudin. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum."
         ],
         highlights: [
-          "Genie 2.0 — alpha generation engine taken from concept to 12–100 μs live execution.",
-          "Partner Safety UX — logistics-side safety problem reframed and shipped with Zomato & Blinkit.",
-          "Candle Signals — a trading campaign concept built and taken to market with FYERS.",
-          "Singularity Cloud — multi-cloud telemetry app built for Android from the ground up."
+          "Placeholder highlight one — a very long line of dummy text used to check how the list wraps when the content runs past the expected width of the popup body.",
+          "Placeholder highlight two — short line.",
+          "Placeholder highlight three — medium length dummy entry with a couple of commas, a dash — and some numbers like 042 and 3.14 to test inline rendering.",
+          "Placeholder highlight four.",
+          "Placeholder highlight five — extra entry added on purpose so the list overflows the usual four-item rhythm and scrolls.",
+          "Placeholder highlight six — final dummy row for scroll testing."
         ]
       },
       design: {
