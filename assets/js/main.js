@@ -854,6 +854,10 @@
       }
 
       // Narrative paragraphs
+      var linksContainer = document.getElementById("chapter-design-links");
+      if (linksContainer && key !== "design") {
+        linksContainer.innerHTML = "";
+      }
       if (narrativeEl) {
         narrativeEl.innerHTML = "";
         if (key === "design") {
@@ -862,7 +866,6 @@
             { url: "https://b-singularity-website.vercel.app", label: "Designed the whole website" },
             { url: "https://bkashyap-portfolio.vercel.app", label: "Designed the whole website" }
           ];
-          var linksContainer = document.getElementById("chapter-design-links");
           if (linksContainer) {
             linksContainer.innerHTML = "";
             links.forEach(function (l) {
@@ -899,6 +902,16 @@
           li.textContent = h;
           highlightsEl.appendChild(li);
         });
+      }
+
+      // Hide section shells that have nothing to show (e.g. the design volume)
+      var storyTextEl = document.getElementById("chapter-story-text");
+      if (storyTextEl) {
+        storyTextEl.classList.toggle("is-hidden", !narrativeEl || !narrativeEl.children.length);
+      }
+      var takeawaysEl = document.getElementById("chapter-takeaways-box");
+      if (takeawaysEl) {
+        takeawaysEl.classList.toggle("is-hidden", !highlightsEl || !highlightsEl.children.length);
       }
 
       // Key Metrics

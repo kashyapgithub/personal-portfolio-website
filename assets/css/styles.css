@@ -3500,6 +3500,11 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   align-items: start;
 }
 
+/* Section shells toggled by renderChapter() when a volume has nothing in them */
+.is-hidden {
+  display: none !important;
+}
+
 /* Left Column: Visual Artwork & Artifacts */
 .chapter-artwork-col {
   display: flex;
