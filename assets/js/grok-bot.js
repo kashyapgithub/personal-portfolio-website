@@ -2026,17 +2026,44 @@
   }
 
 
-  // Initialize
-  resize();
-  // First paint must have sprites immediately — scheduleRebake defers,
-  // so bake up front and record the radius so the next resize is a no-op.
-  bakedR = R;
-  buildMoteSprites();
-  initDustMotes();
-  buildShadowSprites();
-  buildSphereSprite();
-  buildSpotSprites();
-  window.addEventListener("resize", scheduleRebake);
-  requestAnimationFrame(render);
+  // Initialize — desktop only.
+  // On the simplified mobile view (<=860px) the canvas is display:none, so
+  // the sprite bake and the rAF loop are skipped entirely: no raster work,
+  // no speech flow, no auto-scroll choreography. If the viewport later grows
+  // past the breakpoint (rotating a tablet into landscape, docking, etc.)
+  // the engine boots on the spot and the desktop experience takes over.
+  function bootEngine() {
+    resize();
+    // First paint must have sprites immediately — scheduleRebake defers,
+    // so bake up front and record the radius so the next resize is a no-op.
+    bakedR = R;
+    buildMoteSprites();
+    initDustMotes();
+    buildShadowSprites();
+    buildSphereSprite();
+    buildSpotSprites();
+    window.addEventListener("resize", scheduleRebake);
+    requestAnimationFrame(render);
+  }
+
+  var simplifiedMobileMQ = window.matchMedia("(max-width: 860px)");
+  if (simplifiedMobileMQ.matches) {
+    var bootWhenDesktop = function () {
+      if (simplifiedMobileMQ.matches) return;
+      if (typeof simplifiedMobileMQ.removeEventListener === "function") {
+        simplifiedMobileMQ.removeEventListener("change", bootWhenDesktop);
+      } else if (typeof simplifiedMobileMQ.removeListener === "function") {
+        simplifiedMobileMQ.removeListener(bootWhenDesktop);
+      }
+      bootEngine();
+    };
+    if (typeof simplifiedMobileMQ.addEventListener === "function") {
+      simplifiedMobileMQ.addEventListener("change", bootWhenDesktop);
+    } else if (typeof simplifiedMobileMQ.addListener === "function") {
+      simplifiedMobileMQ.addListener(bootWhenDesktop);
+    }
+  } else {
+    bootEngine();
+  }
 
 })();

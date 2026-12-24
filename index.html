@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=71">
+  <link rel="stylesheet" href="assets/css/styles.css?v=72">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +51,22 @@
     <!-- ============ Hero: Grok 3D Bot Experience ============ -->
     <section class="hero hero--grok" data-od-id="hero" id="hero">
       <canvas id="grok-bot-canvas" aria-label="Interactive 3D Sphere Bot Character"></canvas>
+
+      <!-- Simplified mobile hero: static text stand-in for the 3D bot.
+           Hidden above the 860px breakpoint — desktop keeps the sphere. -->
+      <div class="hero-simple">
+        <span class="hero-simple__eyebrow">Product &middot; Agentic AI Development</span>
+        <h1 class="hero-simple__title">Bhabajit Kashyap</h1>
+        <p class="hero-simple__lead">
+          I build risk engines, agentic AI products and the design systems around them &mdash;
+          Core Risk Management Engine &amp; Genie 2.0 at B. Singularity, product &amp; UI/UX at Imagine Planet Design.
+        </p>
+        <div class="hero-simple__actions">
+          <a class="hero-simple__btn hero-simple__btn--primary" href="#work">View my work</a>
+          <a class="hero-simple__btn" href="mailto:bhabajitkashyapik@gmail.com">Email me</a>
+        </div>
+        <span class="hero-simple__hint">Scroll to explore</span>
+      </div>
       
       <!-- Dynamic Mouth-Emerging Dialogue & Thought Bubble -->
       <div class="bot-mouth-bubble-wrap" id="bot-bubble-wrap" aria-live="polite">
@@ -794,6 +810,96 @@
             </div>
           </div>
         </div>
+
+        <!-- Simplified mobile view: flat volume list instead of the 3D shelf.
+             Hidden above the 860px breakpoint; buttons share data-book-id
+             with the shelf cards, so they open the same chapter reader. -->
+        <div class="volume-list" aria-label="Portfolio volumes">
+          <div class="volume-list__group">Level 01 &middot; Portfolio volumes</div>
+
+          <button type="button" class="volume-item" data-book-id="product">
+            <span class="volume-item__num">01</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Product Development Works</span>
+              <span class="volume-item__meta">Idea &middot; Build &middot; Ship</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="design">
+            <span class="volume-item__num">02</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Design Works</span>
+              <span class="volume-item__meta">Product &middot; UI/UX &middot; Systems</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="development">
+            <span class="volume-item__num">03</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Agentic AI Powered Software Development</span>
+              <span class="volume-item__meta">Backend &middot; Realtime &middot; HFT</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="opensource">
+            <span class="volume-item__num">04</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Open Source Works</span>
+              <span class="volume-item__meta">GitHub &middot; In preparation</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="volume-list__group">Level 02 &middot; Credentials &amp; case studies</div>
+
+          <button type="button" class="volume-item" data-book-id="education">
+            <span class="volume-item__num">05</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Education</span>
+              <span class="volume-item__meta">Degrees &middot; Leadership review</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="experience">
+            <span class="volume-item__num">06</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Work Experience</span>
+              <span class="volume-item__meta">Five years &middot; Stealth fund &amp; studio</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="marketing">
+            <span class="volume-item__num">07</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Marketing &amp; Ad Work</span>
+              <span class="volume-item__meta">Ambient &middot; OOH &middot; Brand</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="tools">
+            <span class="volume-item__num">08</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">Everyday Tech Stack</span>
+              <span class="volume-item__meta">Tools &middot; Add yours</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+
+          <button type="button" class="volume-item" data-book-id="ai">
+            <span class="volume-item__num">09</span>
+            <span class="volume-item__body">
+              <span class="volume-item__title">AI-Focused Work</span>
+              <span class="volume-item__meta">Agentic &middot; AI-assisted</span>
+            </span>
+            <svg class="volume-item__arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1019,7 +1125,7 @@
     <span class="page-rank__ticks"><i></i><i></i><i></i></span>
   </div>
 
-  <script src="assets/js/grok-bot.js?v=23"></script>
-  <script src="assets/js/main.js?v=26"></script>
+  <script src="assets/js/grok-bot.js?v=24"></script>
+  <script src="assets/js/main.js?v=27"></script>
 </body>
 </html>

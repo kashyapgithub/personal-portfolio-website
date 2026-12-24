@@ -18,6 +18,18 @@
   document.documentElement.classList.add("js");
 
   /* ------------------------------------------------------------
+     Simplified mobile view (<= 860px)
+     Small screens drop the 3D sphere bot, the neumorphic shelf,
+     the nebula canvas and the genie morph in favour of a static
+     hero, a flat volume list and instant modal transitions.
+     Desktop never takes these branches — same experience as before.
+     ------------------------------------------------------------ */
+  var simplifiedMQ = window.matchMedia("(max-width: 860px)");
+  function isSimplifiedView() {
+    return !!(simplifiedMQ && simplifiedMQ.matches);
+  }
+
+  /* ------------------------------------------------------------
      1. Theme: dark only (no toggle)
      ------------------------------------------------------------ */
   document.documentElement.setAttribute("data-theme", "dark");
@@ -327,7 +339,9 @@
     var metricsEl = document.getElementById("chapter-metrics");
     var tagsEl = document.getElementById("chapter-tags");
     var artDisplayEl = document.getElementById("chapter-book-display");
-    var bookCards = document.querySelectorAll(".book-card");
+    // The mobile volume list carries the same data-book-id values, so both
+    // surfaces are wired to the same chapter reader.
+    var bookCards = document.querySelectorAll(".book-card, .volume-item");
     if (!overlay || !bookCards.length) return;
 
     // MUST stay in the same order as data-book-id in index.html: index() maps
@@ -2348,6 +2362,7 @@
 
     function prebuildFor(bookId) {
       if (!containerEl) return;
+      if (isSimplifiedView()) return; // no morph texture exists on mobile
       if (overlay.classList.contains("is-active")) return;
       if (GenieFX.isBusy() || openPending) return;
       if (prebuilding) { prebuildQueued = bookId; return; }
@@ -2397,6 +2412,28 @@
       var idx = CHAPTER_KEYS.indexOf(bookId);
       if (idx === -1) idx = 0;
       currentTriggerCard = cardEl;
+
+      // Simplified mobile view: no cover swing, no raster, no genie morph.
+      // The chapter is rendered and the settled panel is presented at once —
+      // same end state, zero animation cost.
+      if (isSimplifiedView()) {
+        renderChapter(idx);
+        overlay.classList.remove("genie-settled");
+        overlay.classList.add("is-active", "genie-settled");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (containerEl) {
+          try { containerEl.scrollTop = 0; } catch (e) { /* ignore */ }
+        }
+        openPending = false;
+        if (closeBtn) {
+          setTimeout(function () {
+            try { closeBtn.focus({ preventScroll: true }); }
+            catch (e) { closeBtn.focus(); }
+          }, 50);
+        }
+        return;
+      }
 
       bookCards.forEach(function (c) {
         if (c !== cardEl) {
@@ -2541,6 +2578,26 @@
       var data = CHAPTERS[key];
       var cardToClose = currentTriggerCard || document.querySelector('.book-card[data-book-id="' + key + '"]');
 
+      // Simplified mobile view: no morph back to the shelf — close at once.
+      if (isSimplifiedView()) {
+        // The shelf is display:none here, so fall back to the visible list
+        // row for the focus return.
+        if (cardToClose && cardToClose.offsetParent === null) {
+          var altTrigger = document.querySelector('.volume-item[data-book-id="' + key + '"]');
+          if (altTrigger) cardToClose = altTrigger;
+        }
+        openPending = false;
+        overlay.classList.remove("is-active", "is-genie-active", "genie-settled");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (cardToClose) {
+          cardToClose.classList.remove("is-opening", "is-closing");
+          try { cardToClose.focus({ preventScroll: true }); }
+          catch (e) { cardToClose.focus(); }
+        }
+        return;
+      }
+
       function doClose(rasterCanvas) {
         openPending = false;
         overlay.classList.remove("genie-settled");
@@ -2654,6 +2711,9 @@
     var section = document.querySelector('[data-od-id="trust"]');
     var canvas = document.getElementById("trust-net");
     if (!section || !canvas) return;
+    // Simplified mobile view: no nebula canvas — the section renders its
+    // cards on a plain background instead.
+    if (isSimplifiedView()) return;
 
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
