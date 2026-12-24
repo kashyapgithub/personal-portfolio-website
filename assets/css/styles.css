@@ -4791,3 +4791,112 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
     transition: none;
   }
 }
+
+/* ============================================================
+   Mobile → Desktop Hint Banner
+   Fixed bottom note shown only on small screens, asking the
+   visitor to open the portfolio on a desktop for more space.
+   ============================================================ */
+.desktop-hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(13, 16, 25, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(0, 212, 200, 0.38);
+  box-shadow: 0 -14px 34px -20px rgba(0, 0, 0, 0.95);
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+.desktop-hint__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(0, 212, 200, 0.35);
+  color: var(--accent);
+}
+
+.desktop-hint__text {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+}
+
+.desktop-hint__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.desktop-hint__close:hover,
+.desktop-hint__close:focus-visible {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+/* Only phones / tablets in portrait get the banner. */
+@media (max-width: 860px) {
+  .desktop-hint {
+    display: flex;
+  }
+}
+
+.desktop-hint.is-dismissed {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+
+/* Keep fixed UI clear of the banner while it is on screen.
+   --mdb-h is measured and set from JS (banner height). */
+body.has-desktop-hint {
+  padding-bottom: calc(var(--mdb-h, 74px) + 8px);
+}
+
+body.has-desktop-hint .page-rank {
+  bottom: calc(var(--mdb-h, 74px) + 14px);
+}
+
+body.has-desktop-hint .toast {
+  bottom: calc(var(--mdb-h, 74px) + 14px);
+}
+
+body.has-desktop-hint .hero-scroll-timer {
+  bottom: calc(clamp(16px, 3vh, 28px) + var(--mdb-h, 74px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-hint {
+    transition: none;
+  }
+}

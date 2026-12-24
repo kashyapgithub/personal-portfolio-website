@@ -3650,4 +3650,47 @@
     window.addEventListener("resize", sync, { passive: true });
   })();
 
+  /* ------------------------------------------------------------
+     15. Mobile → Desktop Hint Banner
+     Shown by CSS on small screens; this wires up dismissal and
+     keeps fixed UI (page rank, toast, hero timer, footer) clear
+     of the banner while it is visible.
+     ------------------------------------------------------------ */
+  (function () {
+    var hint = document.getElementById("desktop-hint");
+    var closeBtn = document.getElementById("desktop-hint-close");
+    if (!hint) return;
+
+    var mobile = window.matchMedia("(max-width: 860px)");
+
+    function sync() {
+      var visible = mobile.matches && !hint.classList.contains("is-dismissed");
+
+      if (visible) {
+        var height = hint.offsetHeight;
+        if (height > 0) document.body.style.setProperty("--mdb-h", height + "px");
+        document.body.classList.add("has-desktop-hint");
+      } else {
+        document.body.classList.remove("has-desktop-hint");
+        document.body.style.removeProperty("--mdb-h");
+      }
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        hint.classList.add("is-dismissed");
+        hint.setAttribute("aria-hidden", "true");
+        sync();
+      });
+    }
+
+    if (typeof mobile.addEventListener === "function") {
+      mobile.addEventListener("change", sync);
+    }
+    window.addEventListener("resize", sync, { passive: true });
+    window.addEventListener("orientationchange", sync, { passive: true });
+
+    sync();
+  })();
+
 })();

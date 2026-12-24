@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=69">
+  <link rel="stylesheet" href="assets/css/styles.css?v=70">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -975,6 +975,23 @@
 
   <footer data-od-id="site-footer"></footer>
 
+  <!-- ============ Mobile → Desktop Hint Banner (shown on small screens only) ============ -->
+  <aside class="desktop-hint" id="desktop-hint" role="note" aria-label="Suggestion to view this portfolio on a desktop">
+    <span class="desktop-hint__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4" width="19" height="12.5" rx="2"/>
+        <path d="M8.5 20.5h7M12 16.5v4"/>
+      </svg>
+    </span>
+    <p class="desktop-hint__text">As it is my portfolio website, would you like to give me some more screen space? Kindly open this site on a desktop.</p>
+    <button type="button" class="desktop-hint__close" id="desktop-hint-close" aria-label="Dismiss this message" title="Dismiss">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </aside>
+
   <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
 
   <!-- ============ Page Rank HUD (main pages, hero excluded) ============ -->
@@ -986,6 +1003,6 @@
   </div>
 
   <script src="assets/js/grok-bot.js?v=23"></script>
-  <script src="assets/js/main.js?v=24"></script>
+  <script src="assets/js/main.js?v=25"></script>
 </body>
 </html>
