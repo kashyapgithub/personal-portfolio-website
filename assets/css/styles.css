@@ -4869,6 +4869,14 @@ html.js .reveal[data-delay="3"] { transition-delay: 0.3s; }
   }
 }
 
+/* Held off-screen until JS reveals it (delayed, so the hero lands first). */
+.desktop-hint.is-pending {
+  transform: translateY(110%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .desktop-hint.is-dismissed {
   transform: translateY(110%);
   opacity: 0;

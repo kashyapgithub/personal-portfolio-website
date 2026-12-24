@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=70">
+  <link rel="stylesheet" href="assets/css/styles.css?v=71">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -983,7 +983,7 @@
         <path d="M8.5 20.5h7M12 16.5v4"/>
       </svg>
     </span>
-    <p class="desktop-hint__text">As it is my portfolio website, would you like to give me some more screen space? Kindly open this site on a desktop.</p>
+    <p class="desktop-hint__text">For the full experience of my portfolio, kindly open this site on a desktop for more screen space &mdash; but please feel free to keep browsing here.</p>
     <button type="button" class="desktop-hint__close" id="desktop-hint-close" aria-label="Dismiss this message" title="Dismiss">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <line x1="18" y1="6" x2="6" y2="18"/>
@@ -991,6 +991,23 @@
       </svg>
     </button>
   </aside>
+
+  <!-- Hold the banner off-screen until main.js reveals it (no first-paint flash),
+       and honour a dismissal made earlier in this browser session. -->
+  <script>
+    (function () {
+      var el = document.getElementById("desktop-hint");
+      if (!el) return;
+      try {
+        if (sessionStorage.getItem("desktop-hint-dismissed") === "1") {
+          el.classList.add("is-dismissed");
+          el.setAttribute("aria-hidden", "true");
+          return;
+        }
+      } catch (e) { /* private mode: just show it */ }
+      el.classList.add("is-pending");
+    })();
+  </script>
 
   <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
 
@@ -1003,6 +1020,6 @@
   </div>
 
   <script src="assets/js/grok-bot.js?v=23"></script>
-  <script src="assets/js/main.js?v=25"></script>
+  <script src="assets/js/main.js?v=26"></script>
 </body>
 </html>

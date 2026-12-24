@@ -3652,9 +3652,10 @@
 
   /* ------------------------------------------------------------
      15. Mobile → Desktop Hint Banner
-     Shown by CSS on small screens; this wires up dismissal and
-     keeps fixed UI (page rank, toast, hero timer, footer) clear
-     of the banner while it is visible.
+     CSS shows it on small screens; this holds it back until the
+     hero has had its moment (5s or first real scroll), wires up
+     dismissal (remembered for the session), and keeps fixed UI
+     (page rank, toast, hero timer, footer) clear of it.
      ------------------------------------------------------------ */
   (function () {
     var hint = document.getElementById("desktop-hint");
@@ -3662,9 +3663,20 @@
     if (!hint) return;
 
     var mobile = window.matchMedia("(max-width: 860px)");
+    var REVEAL_DELAY = 5000;
+    var revealed = false;
+    var delayTimer = null;
+
+    function isDismissed() {
+      return hint.classList.contains("is-dismissed");
+    }
+
+    function isPending() {
+      return hint.classList.contains("is-pending");
+    }
 
     function sync() {
-      var visible = mobile.matches && !hint.classList.contains("is-dismissed");
+      var visible = mobile.matches && !isDismissed() && !isPending();
 
       if (visible) {
         var height = hint.offsetHeight;
@@ -3676,10 +3688,30 @@
       }
     }
 
+    function reveal() {
+      if (revealed || isDismissed()) return;
+      revealed = true;
+      clearTimeout(delayTimer);
+      window.removeEventListener("scroll", onScroll);
+      hint.classList.remove("is-pending");
+      sync();
+    }
+
+    function onScroll() {
+      if (window.scrollY > window.innerHeight * 0.4) reveal();
+    }
+
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
+        revealed = true;
+        clearTimeout(delayTimer);
+        window.removeEventListener("scroll", onScroll);
+        hint.classList.remove("is-pending");
         hint.classList.add("is-dismissed");
         hint.setAttribute("aria-hidden", "true");
+        try {
+          sessionStorage.setItem("desktop-hint-dismissed", "1");
+        } catch (e) { /* private mode: dismissal just lasts this page view */ }
         sync();
       });
     }
@@ -3690,6 +3722,14 @@
     window.addEventListener("resize", sync, { passive: true });
     window.addEventListener("orientationchange", sync, { passive: true });
 
+    if (isDismissed()) {
+      sync();
+      return;
+    }
+
+    // Reveal once the hero has had its moment: first real scroll, else 5s.
+    window.addEventListener("scroll", onScroll, { passive: true });
+    delayTimer = setTimeout(reveal, REVEAL_DELAY);
     sync();
   })();
 
